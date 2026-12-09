@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10291f">
+<title>AgriLink | Connecting Farmers to Markets</title>
+<meta name="description" content="AgriLink is a smart farmer market linkage and price discovery platform connecting farmers, FPOs and buyers.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #10291f;
+  --green2: #1b3c2d;
+  --lime: #c4df83;
+  --cream: #f5f3e9;
+  --white: #fffef9;
+  --muted: #aab7a9;
+  --border: rgba(255,255,255,.13);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--green);
+}
+a { text-decoration:none; color:inherit; }
+nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 8%;
+  background:var(--green);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid var(--border);
+}
+.logo {
+  font-family:'Manrope',sans-serif;
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+.logo span { color:var(--lime); }
+.navlinks { display:flex; gap:30px; align-items:center; }
+.navlinks a { color:#d5ded5; font-size:13px; }
+.navlinks a:hover { color:var(--lime); }
+.navbutton {
+  background:var(--lime);
+  color:var(--green)!important;
+  padding:12px 19px;
+  border-radius:7px;
+  font-weight:700;
+}
+.hero {
+  background:var(--green);
+  color:white;
+  padding:95px 8% 100px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:55px;
+  align-items:center;
+  min-height:570px;
+}
+.eyebrow {
+  color:var(--lime);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:23px;
+}
+.hero h1 {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(42px,5.4vw,70px);
+  line-height:1.08;
+  letter-spacing:-3px;
+  margin-bottom:24px;
+}
+.hero h1 span { color:var(--lime); }
+.hero p {
+  color:#c1cdc2;
+  font-size:16px;
+  line-height:1.8;
+  max-width:530px;
+}
+.actions { display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+.btn {
+  display:inline-block;
+  padding:15px 22px;
+  border-radius:7px;
+  font-weight:700;
+  font-size:13px;
+  transition:.2s;
+}
+.btn-primary { background:var(--lime); color:var(--green); }
+.btn-secondary { border:1px solid #718477; color:white; }
+.btn:hover { transform:translateY(-3px); }
+.hero-image {
+  height:390px;
+  border-radius:16px;
+  overflow:hidden;
+  position:relative;
+  background:#294b34;
+}
+.hero-image img {
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+}
+.image-label {
+  position:absolute;
+  bottom:20px; left:20px; right:20px;
+  background:rgba(16,41,31,.88);
+  padding:18px;
+  border-radius:9px;
+  color:white;
+  font-size:13px;
+}
+.image-label strong { display:block; color:var(--lime); margin-bottom:5px; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:#e9e9dc;
+  padding:34px 8%;
+  gap:20px;
+}
+.stat { border-right:1px solid #d1d4c7; padding-left:25px; }
+.stat:last-child { border:0; }
+.stat strong { font-family:'Manrope'; font-size:23px; display:block; }
+.stat span { font-size:12px; color:#69776c; }
+section { padding:90px 8%; }
+.section-tag {
+  color:#63833c;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:15px;
+}
+.section-title {
+  font-family:'Manrope';
+  font-size:clamp(30px,4vw,43px);
+  letter-spacing:-1.5px;
+  line-height:1.2;
+  max-width:650px;
+}
+.section-desc {
+  color:#69776c;
+  line-height:1.8;
+  max-width:650px;
+  margin-top:17px;
+  font-size:14px;
+}
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+.about-image {
+  height:360px;
+  border-radius:13px;
+  overflow:hidden;
+}
+.about-image img { width:100%; height:100%; object-fit:cover; }
+.features { background:#e9e9dc; }
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:40px;
+}
+.feature {
+  background:var(--white);
+  padding:28px;
+  border-radius:12px;
+  min-height:210px;
+  border:1px solid #e4e6da;
+  transition:.25s;
+}
+.feature:hover { transform:translateY(-5px); box-shadow:0 12px 30px #183b2010; }
+.feature-icon {
+  width:43px; height:43px;
+  background:#eaf1dc;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  margin-bottom:20px;
+}
+.feature h3 { font-family:'Manrope'; font-size:17px; margin-bottom:10px; }
+.feature p { font-size:13px; color:#718075; line-height:1.7; }
+.roles {
+  background:var(--green);
+  color:white;
+}
+.roles .section-tag { color:var(--lime); }
+.roles .section-desc { color:#b7c5b8; }
+.role-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:40px;
+}
+.role {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:30px;
+  background:#19372a;
+}
+.role .number { color:var(--lime); font-size:12px; font-weight:700; }
+.role h3 { font-family:'Manrope'; font-size:22px; margin:18px 0 12px; }
+.role p { font-size:13px; color:#bdcabe; line-height:1.8; }
+.workflow { background:var(--white); }
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:40px;
+}
+.step {
+  border-top:3px solid #a6c66e;
+  padding:23px 17px;
+  background:#f7f7f0;
+  border-radius:0 0 9px 9px;
+}
+.step span { color:#77934f; font-size:12px; font-weight:800; }
+.step h3 { margin:12px 0 8px; font-size:16px; }
+.step p { color:#748075; font-size:12px; line-height:1.7; }
+.cta {
+  background:#dce8c7;
+  text-align:center;
+  padding:75px 8%;
+}
+.cta h2 {
+  font-family:'Manrope';
+  font-size:clamp(29px,4vw,43px);
+  letter-spacing:-1px;
+}
+.cta p { color:#617260; margin:15px auto 25px; max-width:580px; line-height:1.8; font-size:14px; }
+footer {
+  background:#0b2118;
+  color:white;
+  padding:35px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+footer p { font-size:12px; color:#aebcaf; }
+footer .logo { font-size:21px; }
+@media(max-width:800px) {
+  nav { padding:0 5%; }
+  .navlinks { gap:13px; }
+  .navlinks a:not(.navbutton) { display:none; }
+  .hero { grid-template-columns:1fr; padding:70px 6%; }
+  .hero-image { height:300px; }
+  section { padding:65px 6%; }
+  .about-grid { grid-template-columns:1fr; gap:30px; }
+  .feature-grid,.role-grid { grid-template-columns:1fr 1fr; }
+  .steps { grid-template-columns:1fr 1fr; }
+  .stats { padding:28px 5%; }
+}
+@media(max-width:500px) {
+  .feature-grid,.role-grid,.steps { grid-template-columns:1fr; }
+  .stats { grid-template-columns:1fr; }
+  .stat { border-right:0; border-bottom:1px solid #d1d4c7; padding:12px 0; }
+  .hero h1 { letter-spacing:-2px; }
+  footer { flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="logo">Agri<span>Link.</span></a>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#workflow">How it works</a>
+    <a href="#about" class="navbutton">Explore Project ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Smart Agriculture · Market Connectivity</div>
+    <h1>Bridging the gap between <span>farmers</span> and markets.</h1>
+    <p>
+      A smart market linkage and price discovery platform designed to
+      help farmers connect with buyers, explore market opportunities
+      and make more informed selling decisions.
+    </p>
+    <div class="actions">
+      <a href="#features" class="btn btn-primary">Explore Features ↗</a>
+      <a href="#about" class="btn btn-secondary">Discover AgriLink</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85" alt="Green agricultural fields">
+    <div class="image-label">
+      <strong>Connecting opportunities</strong>
+      Bringing farmers and buyers closer through technology.
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><strong>Farmer-first</strong><span>Designed around agricultural needs</span></div>
+  <div class="stat"><strong>Market access</strong><span>Direct farmer and buyer connectivity</span></div>
+  <div class="stat"><strong>Data-informed</strong><span>Market price reference and discovery</span></div>
+</div>
+
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-tag">01 — About the project</div>
+      <h2 class="section-title">Making agricultural market connections simpler.</h2>
+      <p class="section-desc">
+        Farmers often face challenges in accessing buyers, understanding
+        market prices and evaluating the returns from selling their produce.
+        AgriLink explores how a digital platform can make these connections
+        easier and improve access to useful market information.
+        <br><br>
+        The platform brings farmers, Farmer Producer Organisations (FPOs),
+        buyers and administrators into one organised digital ecosystem.
+      </p>
+    </div>
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1000&q=85" alt="Agricultural farmland">
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-tag">02 — Platform capabilities</div>
+  <h2 class="section-title">Everything connected in one platform.</h2>
+  <p class="section-desc">
+    AgriLink brings essential agricultural marketplace workflows
+    together in a simple and accessible interface.
+  </p>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="feature-icon">🌾</div>
+      <h3>Crop Listings</h3>
+      <p>Farmers can publish available produce with crop, quantity, quality, location and expected price.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🤝</div>
+      <h3>Buyer Connections</h3>
+      <p>Buyers can explore available produce and submit purchase offers to farmers.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📊</div>
+      <h3>Market Price Reference</h3>
+      <p>Access mandi price information to support more informed market decisions.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💰</div>
+      <h3>Net Return Calculator</h3>
+      <p>Estimate potential returns by considering produce value and selling-related expenses.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📞</div>
+      <h3>Direct Contact</h3>
+      <p>Phone contact details are available to support communication between farmers and buyers.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🛡️</div>
+      <h3>Admin Management</h3>
+      <p>Administrators can manage account approvals, monitor platform activity and handle complaints.</p>
+    </div>
+  </div>
+</section>
+
+<section class="roles">
+  <div class="section-tag">03 — Dedicated workspaces</div>
+  <h2 class="section-title">Designed for every participant.</h2>
+  <p class="section-desc">
+    Separate workspaces help each participant access the tools
+    relevant to their role.
+  </p>
+  <div class="role-grid">
+    <div class="role">
+      <span class="number">01 / FARMER & FPO</span>
+      <h3>Grow opportunities.</h3>
+      <p>Create crop listings, manage incoming offers, view buyer contact information and calculate estimated net returns.</p>
+    </div>
+    <div class="role">
+      <span class="number">02 / BUYER</span>
+      <h3>Discover produce.</h3>
+      <p>Explore available crop listings, review produce details, contact farmers and submit purchase offers.</p>
+    </div>
+    <div class="role">
+      <span class="number">03 / ADMIN</span>
+      <h3>Manage the platform.</h3>
+      <p>Review user registrations, approve accounts, monitor activity and manage complaints.</p>
+    </div>
+  </div>
+</section>
+
+<section class="workflow" id="workflow">
+  <div class="section-tag">04 — How it works</div>
+  <h2 class="section-title">A simple journey from listing to offer.</h2>
+  <p class="section-desc">The platform organises the basic steps involved in connecting agricultural produce with potential buyers.</p>
+
+  <div class="steps">
+    <div class="step">
+      <span>STEP 01</span>
+      <h3>Register</h3>
+      <p>Farmers and buyers create their respective accounts.</p>
+    </div>
+    <div class="step">
+      <span>STEP 02</span>
+      <h3>Discover</h3>
+      <p>Farmers list produce and buyers explore available listings.</p>
+    </div>
+    <div class="step">
+      <span>STEP 03</span>
+      <h3>Connect</h3>
+      <p>Buyers send offers and participants communicate directly.</p>
+    </div>
+    <div class="step">
+      <span>STEP 04</span>
+      <h3>Manage</h3>
+      <p>Farmers review offers and manage transaction status.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="section-tag">A technology-driven approach</div>
+  <h2>Better connections. Informed decisions.</h2>
+  <p>
+    AgriLink is an academic prototype exploring how technology
+    can support agricultural market linkages and price discovery.
+  </p>
+  <a href="#about" class="btn btn-primary">Explore the Project ↑</a>
+</div>
+
+<footer>
+  <a href="#" class="logo">Agri<span>Link.</span></a>
+  <p>Academic Project · Smart Market Linkage & Price Discovery for Farmers</p>
+  <p>© 2026 AgriLink Project</p>
+</footer>
+
+</body>
+</html>
