@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: agrilink-marketplace
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: LIVE_MANDI_API_URL
+        value: https://api.dharun.dev/v1/mandi
